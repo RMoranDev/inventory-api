@@ -1,6 +1,11 @@
 package com.inventory.api.service;
 
+import com.inventory.api.model.dto.CategoryCreateRequest;
+import com.inventory.api.model.dto.CategoryResponse;
+import com.inventory.api.model.dto.CategoryUpdateRequest;
+import com.inventory.api.model.dto.ProductResponse;
 import com.inventory.api.model.entities.Category;
+import com.inventory.api.model.entities.Product;
 import com.inventory.api.repository.CategoryRepository;
 import com.inventory.api.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,38 +24,58 @@ public class CategoryService {
     private final ProductRepository productRepository;
 
     @Transactional
-    public Category create(Category category) {
-        if (categoryRepository.existsByNameIgnoreCase(category.getName())) {
+    public CategoryResponse create(CategoryCreateRequest request) {
+        if (categoryRepository.existsByNameIgnoreCase(request.name())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Nome já cadastrado");
         }
 
-        return categoryRepository.save(category);
+        Category category = new Category();
+        category.setName(request.name());
+        category.setDescription(request.description());
+
+        Category savedCategory = categoryRepository.save(category);
+
+        return toResponse(savedCategory);
     }
 
     @Transactional(readOnly = true)
-    public Category findById(Long categoryId) {
-        return categoryRepository.findById(categoryId)
+    public CategoryResponse findById(Long categoryId) {
+        Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoria não encontrada"));
+        return toResponse(category);
     }
 
     @Transactional(readOnly = true)
-    public List<Category> findAll() {
-        return categoryRepository.findAllByOrderByNameAsc();
+    public List<CategoryResponse> findAll() {
+        List<Category> categories = categoryRepository.findAll();
+        return categories.stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @Transactional
-    public Category update(Long categoryId, Category category) {
+    public CategoryResponse update(Long categoryId, CategoryUpdateRequest request) {
+        Category existingCategory = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Categoria não encontrada"
+                ));
 
-        Category existingCategory = findById(categoryId);
-
-        if (categoryRepository.existsByNameIgnoreCaseAndIdNot(category.getName(), categoryId)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Nome já cadastrado");
+        if (request.name() != null) {
+            if (categoryRepository.existsByNameIgnoreCaseAndIdNot(request.name(),categoryId)) {
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT, "Categoria já cadastrada");
+            }
         }
 
-        existingCategory.setName(category.getName());
-        existingCategory.setDescription(category.getDescription());
+        if (request.name() != null) {
+            existingCategory.setName(request.name());
+        }
 
-        return categoryRepository.save(existingCategory);
+        if (request.description() != null) {
+            existingCategory.setDescription(request.description());
+        }
+
+        return toResponse(existingCategory);
     }
 
     @Transactional
@@ -61,5 +86,13 @@ public class CategoryService {
         }
 
         categoryRepository.deleteById(categoryId);
+    }
+
+    private CategoryResponse toResponse(Category category) {
+        return new CategoryResponse(
+                category.getId(),
+                category.getName(),
+                category.getDescription()
+        );
     }
 }
