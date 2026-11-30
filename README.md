@@ -60,7 +60,7 @@ cd inventory-api
 
 Crie um banco MySQL chamado `inventory`, ou mantenha `createDatabaseIfNotExist=true` na URL de conexão para que ele seja criado automaticamente pelo MySQL.
 
-Abra `src/main/resources/application.properties` e defina as credenciais locais nas propriedades abaixo.
+Abra `src/main/resources/application example.properties`, renomeie para `application.properties` e defina as credenciais locais nas propriedades abaixo.
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/inventory?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true

@@ -37,6 +37,7 @@ public class ProductService {
         product.setPrice(request.price());
         product.setQuantity(request.quantity());
         product.setCategory(category);
+        product.setMinQuantity(request.minQuantity() != null ? request.minQuantity() : 0);
 
         Product savedProduct = productRepository.save(product);
 
