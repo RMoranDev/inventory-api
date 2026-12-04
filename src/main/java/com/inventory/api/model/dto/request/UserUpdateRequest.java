@@ -1,4 +1,4 @@
-package com.inventory.api.model.dto.requets;
+package com.inventory.api.model.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
