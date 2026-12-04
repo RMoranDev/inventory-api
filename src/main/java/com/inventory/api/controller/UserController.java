@@ -1,8 +1,8 @@
 package com.inventory.api.controller;
 
-import com.inventory.api.model.dto.UserCreateRequest;
-import com.inventory.api.model.dto.UserResponse;
-import com.inventory.api.model.dto.UserUpdateRequest;
+import com.inventory.api.model.dto.request.UserCreateRequest;
+import com.inventory.api.model.dto.response.UserResponse;
+import com.inventory.api.model.dto.request.UserUpdateRequest;
 import com.inventory.api.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
