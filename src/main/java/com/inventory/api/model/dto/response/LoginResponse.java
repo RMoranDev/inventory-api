@@ -1,4 +1,4 @@
-package com.inventory.api.model.dto;
+package com.inventory.api.model.dto.response;
 
 import com.inventory.api.model.enums.Role;
 

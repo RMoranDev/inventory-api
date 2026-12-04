@@ -1,4 +1,4 @@
-package com.inventory.api.model.dto;
+package com.inventory.api.model.dto.response;
 
 import java.math.BigDecimal;
 

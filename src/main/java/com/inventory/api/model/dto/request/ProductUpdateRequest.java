@@ -1,4 +1,4 @@
-package com.inventory.api.model.dto.requets;
+package com.inventory.api.model.dto.request;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Positive;
