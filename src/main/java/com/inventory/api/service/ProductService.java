@@ -1,8 +1,8 @@
 package com.inventory.api.service;
 
-import com.inventory.api.model.dto.ProductCreateRequest;
-import com.inventory.api.model.dto.ProductResponse;
-import com.inventory.api.model.dto.ProductUpdateRequest;
+import com.inventory.api.model.dto.request.ProductCreateRequest;
+import com.inventory.api.model.dto.response.ProductResponse;
+import com.inventory.api.model.dto.request.ProductUpdateRequest;
 import com.inventory.api.model.entities.Category;
 import com.inventory.api.model.entities.Product;
 import com.inventory.api.repository.CategoryRepository;
