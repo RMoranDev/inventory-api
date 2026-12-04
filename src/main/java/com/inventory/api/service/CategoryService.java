@@ -1,11 +1,9 @@
 package com.inventory.api.service;
 
-import com.inventory.api.model.dto.CategoryCreateRequest;
-import com.inventory.api.model.dto.CategoryResponse;
-import com.inventory.api.model.dto.CategoryUpdateRequest;
-import com.inventory.api.model.dto.ProductResponse;
+import com.inventory.api.model.dto.request.CategoryCreateRequest;
+import com.inventory.api.model.dto.response.CategoryResponse;
+import com.inventory.api.model.dto.request.CategoryUpdateRequest;
 import com.inventory.api.model.entities.Category;
-import com.inventory.api.model.entities.Product;
 import com.inventory.api.repository.CategoryRepository;
 import com.inventory.api.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;

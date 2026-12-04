@@ -1,8 +1,8 @@
 package com.inventory.api.service;
 
-import com.inventory.api.model.dto.UserCreateRequest;
-import com.inventory.api.model.dto.UserResponse;
-import com.inventory.api.model.dto.UserUpdateRequest;
+import com.inventory.api.model.dto.request.UserCreateRequest;
+import com.inventory.api.model.dto.response.UserResponse;
+import com.inventory.api.model.dto.request.UserUpdateRequest;
 import com.inventory.api.model.entities.User;
 import com.inventory.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
