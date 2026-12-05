@@ -1,4 +1,10 @@
 package com.inventory.api.exception;
 
-public record ErrorResponse() {
+import java.time.Instant;
+
+public record ErrorResponse(
+        int status,
+        String message,
+        Instant timestamp
+) {
 }
