@@ -1,16 +1,16 @@
 package com.inventory.api.service;
 
+import com.inventory.api.exception.ConflictException;
+import com.inventory.api.exception.ResourceNotFoundException;
 import com.inventory.api.model.dto.request.CategoryCreateRequest;
-import com.inventory.api.model.dto.response.CategoryResponse;
 import com.inventory.api.model.dto.request.CategoryUpdateRequest;
+import com.inventory.api.model.dto.response.CategoryResponse;
 import com.inventory.api.model.entities.Category;
 import com.inventory.api.repository.CategoryRepository;
 import com.inventory.api.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ public class CategoryService {
     @Transactional
     public CategoryResponse create(CategoryCreateRequest request) {
         if (categoryRepository.existsByNameIgnoreCase(request.name())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Nome já cadastrado");
+            throw new ConflictException("SKU já cadastrado");
         }
 
         Category category = new Category();
@@ -39,7 +39,7 @@ public class CategoryService {
     @Transactional(readOnly = true)
     public CategoryResponse findById(Long categoryId) {
         Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoria não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada"));
         return toResponse(category);
     }
 
@@ -54,14 +54,11 @@ public class CategoryService {
     @Transactional
     public CategoryResponse update(Long categoryId, CategoryUpdateRequest request) {
         Category existingCategory = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Categoria não encontrada"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada"));
 
         if (request.name() != null) {
             if (categoryRepository.existsByNameIgnoreCaseAndIdNot(request.name(),categoryId)) {
-                throw new ResponseStatusException(
-                        HttpStatus.CONFLICT, "Categoria já cadastrada");
+                throw new ConflictException("SKU já cadastrado");
             }
         }
 
@@ -80,7 +77,7 @@ public class CategoryService {
     public void deleteById(Long categoryId) {
         findById(categoryId);
         if (productRepository.existsByCategoryId(categoryId)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível excluir uma categoria que possui produtos");
+            throw new ConflictException("Não é possível excluir uma categoria que possui produtos");
         }
 
         categoryRepository.deleteById(categoryId);

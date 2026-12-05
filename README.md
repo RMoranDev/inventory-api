@@ -38,7 +38,7 @@ API REST desenvolvida em Java com Spring Boot para controle de estoque. A aplica
   - Cadastro, listagem, consulta por ID e atualização parcial.
   - Impedimento de SKUs duplicados, associação obrigatória a uma categoria existente, definição de estoque mínimo (`minQuantity`) e controle de concorrência otimista (`@Version`).
 - **Movimentações de estoque (camada de serviço)**
-  - `InventoryService` implementa o registro de entradas (`ENTRADA`) e saídas (`SAIDA`), impedindo saída superior ao saldo disponível, além da consulta de histórico por produto ordenado por data. Esse recurso ainda não possui controller REST.
+  - `InventoryTransactionService` implementa o registro de entradas (`ENTRADA`) e saídas (`SAIDA`), impedindo saída superior ao saldo disponível, além da consulta de histórico por produto ordenado por data. Esse recurso ainda não possui controller REST.
 - **Versionamento de banco de dados**
   - Migrations Flyway (`V1__create_initial_schema.sql` e `V2__add_role_to_users.sql`) com validação do schema pelo Hibernate (`ddl-auto=validate`).
 

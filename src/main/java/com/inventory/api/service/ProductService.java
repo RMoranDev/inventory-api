@@ -1,16 +1,16 @@
 package com.inventory.api.service;
 
+import com.inventory.api.exception.ConflictException;
+import com.inventory.api.exception.ResourceNotFoundException;
 import com.inventory.api.model.dto.request.ProductCreateRequest;
-import com.inventory.api.model.dto.response.ProductResponse;
 import com.inventory.api.model.dto.request.ProductUpdateRequest;
+import com.inventory.api.model.dto.response.ProductResponse;
 import com.inventory.api.model.entities.Category;
 import com.inventory.api.model.entities.Product;
 import com.inventory.api.repository.CategoryRepository;
 import com.inventory.api.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -24,11 +24,11 @@ public class ProductService {
     @Transactional
     public ProductResponse create(ProductCreateRequest request) {
         if (productRepository.existsBySku(request.sku())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "SKU já cadastrado");
+            throw new ConflictException("SKU já cadastrado");
         }
 
         Category category = categoryRepository.findById(request.categoryId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoria não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada"));
 
         Product product = new Product();
         product.setName(request.name());
@@ -47,7 +47,7 @@ public class ProductService {
     @Transactional(readOnly = true)
     public ProductResponse findById(Long productId) {
         Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado"));
         return toResponse(product);
     }
 
@@ -62,8 +62,7 @@ public class ProductService {
     @Transactional
     public ProductResponse update(Long productId, ProductUpdateRequest request) {
         Product existingProduct = productRepository.findById(productId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Produto não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado"));
 
         if (request.name() != null) {
             existingProduct.setName(request.name());
@@ -71,8 +70,7 @@ public class ProductService {
 
         if (request.sku() != null) {
             if (productRepository.existsBySkuAndIdNot(request.sku(), productId)) {
-                throw new ResponseStatusException(
-                        HttpStatus.CONFLICT, "SKU já cadastrado");
+                throw new ConflictException("SKU já cadastrado");
             }
             existingProduct.setSku(request.sku());
         }
@@ -95,8 +93,7 @@ public class ProductService {
 
         if (request.categoryId() != null) {
             Category category = categoryRepository.findById(request.categoryId())
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND, "Categoria não encontrada"));
+                    .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada"));
             existingProduct.setCategory(category);
         }
 
