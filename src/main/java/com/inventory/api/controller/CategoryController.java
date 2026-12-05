@@ -1,8 +1,8 @@
 package com.inventory.api.controller;
 
-import com.inventory.api.model.dto.CategoryCreateRequest;
-import com.inventory.api.model.dto.CategoryResponse;
-import com.inventory.api.model.dto.CategoryUpdateRequest;
+import com.inventory.api.model.dto.request.CategoryCreateRequest;
+import com.inventory.api.model.dto.response.CategoryResponse;
+import com.inventory.api.model.dto.request.CategoryUpdateRequest;
 import com.inventory.api.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package com.inventory.api.model.dto;
+package com.inventory.api.model.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
