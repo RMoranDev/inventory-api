@@ -33,12 +33,12 @@ public class Product {
     @NotNull
     @PositiveOrZero
     @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal price;
+    private BigDecimal price = BigDecimal.ZERO;
 
     @NotNull
     @PositiveOrZero
     @Column(nullable = false)
-    private Integer quantity;
+    private Integer quantity = 0;
 
     @NotNull
     @PositiveOrZero
