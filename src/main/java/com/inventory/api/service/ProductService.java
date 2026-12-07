@@ -34,8 +34,6 @@ public class ProductService {
         product.setName(request.name());
         product.setSku(request.sku());
         product.setDescription(request.description());
-        product.setPrice(request.price());
-        product.setQuantity(request.quantity());
         product.setCategory(category);
         product.setMinQuantity(request.minQuantity() != null ? request.minQuantity() : 0);
 
