@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 
 public record UserCreateRequest(
-        @Size(min = 2, max = 100)
+        @Size(min = 2, max = 150)
         String name,
 
         @Email
