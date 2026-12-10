@@ -1,0 +1,2 @@
+ALTER TABLE inventory_transactions
+    MODIFY COLUMN created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6);
