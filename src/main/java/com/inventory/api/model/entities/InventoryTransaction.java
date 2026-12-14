@@ -31,7 +31,7 @@ public class InventoryTransaction {
 
     private String notes;
 
-    @Column(nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt =  LocalDateTime.now();
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
