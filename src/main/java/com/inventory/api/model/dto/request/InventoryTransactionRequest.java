@@ -18,5 +18,4 @@ public record InventoryTransactionRequest(
         @NotNull
         @Positive
         Integer quantity
-) {
-}
+) {}
