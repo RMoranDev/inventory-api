@@ -24,7 +24,7 @@ public class CategoryService {
     @Transactional
     public CategoryResponse create(CategoryCreateRequest request) {
         if (categoryRepository.existsByNameIgnoreCase(request.name())) {
-            throw new ConflictException("SKU já cadastrado");
+            throw new ConflictException("Categoria já cadastrada");
         }
 
         Category category = new Category();
@@ -58,11 +58,8 @@ public class CategoryService {
 
         if (request.name() != null) {
             if (categoryRepository.existsByNameIgnoreCaseAndIdNot(request.name(),categoryId)) {
-                throw new ConflictException("SKU já cadastrado");
+                throw new ConflictException("Categoria já cadastrada");
             }
-        }
-
-        if (request.name() != null) {
             existingCategory.setName(request.name());
         }
 
