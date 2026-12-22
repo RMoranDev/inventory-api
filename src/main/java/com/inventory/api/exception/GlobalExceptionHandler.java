@@ -1,5 +1,6 @@
 package com.inventory.api.exception;
 
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -68,6 +69,14 @@ public class GlobalExceptionHandler {
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "Corpo da requisição inválido ou ilegível. Verifique os dados enviados."
+        );
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ErrorResponse> handleOptimisticLockingFailure() {
+        return buildResponse(
+                HttpStatus.CONFLICT,
+                "Registro modificado por outro usuário. Atualize a página e tente novamente."
         );
     }
 
