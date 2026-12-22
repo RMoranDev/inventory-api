@@ -1,5 +1,6 @@
 package com.inventory.api.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -77,6 +78,14 @@ public class GlobalExceptionHandler {
         return buildResponse(
                 HttpStatus.CONFLICT,
                 "Registro modificado por outro usuário. Atualize a página e tente novamente."
+        );
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation() {
+        return buildResponse(
+                HttpStatus.CONFLICT,
+                "Operação não permitida: os dados enviados violam uma regra de integridade, como um valor duplicado ou um registro vinculado a outros."
         );
     }
 
